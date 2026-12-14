@@ -1,0 +1,19 @@
+id = "night-light"
+name = "Night Light"
+description = "Lowers the backlight below the stock minimum, with optional extra dimming, always or between set hours."
+version = "1.0.0"
+author = "SenPalpaMemes"
+license = "GPL-3.0-only"
+repository = "https://github.com/SenPalpaMemes/night-light"
+api = "2.6"
+stability = "stable"
+category = "system"
+
+[[module]]
+name = "main"
+trigger = "always"
+
+[[asset]]
+name = "settings-night-light"
+file = "assets/settings-night-light.png"
+kind = "icon"
