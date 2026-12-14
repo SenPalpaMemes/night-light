@@ -49,8 +49,10 @@ make SDK=$PWD/repriseos/rvx-sdk CROSS_COMPILE=arm-none-eabi-
 make check SDK=$PWD/repriseos/rvx-sdk
 ```
 
-The package is `build/night-light.rvx`. Pushing a tag `vX.Y.Z` that matches
-`manifest.toml`'s version builds it and publishes a GitHub Release with it.
+The package is `build/night-light.rvx`. To release, raise `version` in
+`manifest.toml`, then run the Build workflow from the Actions tab (or push a
+matching `vX.Y.Z` tag): it builds, tests and publishes the GitHub Release with
+`night-light.rvx` attached, which the RepriseOS catalog picks up.
 `assets/render.py` redraws the Settings icon (`--check` compares).
 
 ## License

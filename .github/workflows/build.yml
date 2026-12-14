@@ -5,6 +5,8 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  # Publishes the release for manifest.toml's version, creating its tag.
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -33,15 +35,21 @@ jobs:
           name: night-light.rvx
           path: build/night-light.rvx
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("manifest.toml","rb"))["version"])')
-          if [ "v$version" != "$TAG" ]; then
-            echo "manifest.toml has version $version, tag is $TAG" >&2
+          api=$(python3 -c 'import tomllib; print(tomllib.load(open("manifest.toml","rb"))["api"])')
+          tag="v$version"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
+            echo "manifest.toml has version $version, tag is $GITHUB_REF_NAME" >&2
             exit 1
           fi
-          gh release create "$TAG" build/night-light.rvx --title "Night Light $version" \
-            --notes "Night Light $version for RepriseOS v0.5.2 and newer (extension API $(python3 -c 'import tomllib; print(tomllib.load(open("manifest.toml","rb"))["api"])')). Copy night-light.rvx to /Reprise/Extensions/, reboot, and turn it on in Settings > Extensions."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is already released" >&2
+            exit 1
+          fi
+          gh release create "$tag" build/night-light.rvx --target "$GITHUB_SHA" --latest \
+            --title "Night Light $version" \
+            --notes "Night Light $version for RepriseOS v0.5.2 and newer (extension API $api). Copy night-light.rvx to /Reprise/Extensions/ on the iPod, reboot, and turn it on in Settings > Extensions."
