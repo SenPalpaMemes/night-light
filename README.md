@@ -4,7 +4,7 @@ Night Light lowers the iPod Classic backlight below the stock minimum, from
 Apple's floor of level 6 down to level 1, with optional extra dimming on top.
 It can run all the time or between set hours, fading in and out over 10 minutes.
 
-It needs RepriseOS v0.5.2 or newer (extension API 2.6) on a 6th or 7th-gen
+It needs RepriseOS with extension API 2.12 or newer on a 6th or 7th-gen
 iPod Classic running Apple firmware 2.0.5.
 
 ![Night Light settings](screenshots/settings.png)
@@ -43,8 +43,9 @@ anything does, and turning Night Light off writes Apple's level back.
 ## Build
 
 ```sh
-git clone --filter=blob:none --sparse --branch v0.5.3 https://github.com/RepriseOS/repriseos
+git clone --filter=blob:none --sparse https://github.com/RepriseOS/repriseos
 git -C repriseos sparse-checkout set rvx-sdk
+git -C repriseos checkout 04434fc6cae3ed3a83b08ced0488639c419cc27e
 make SDK=$PWD/repriseos/rvx-sdk CROSS_COMPILE=arm-none-eabi-
 make check SDK=$PWD/repriseos/rvx-sdk
 ```

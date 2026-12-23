@@ -16,11 +16,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: RVX SDK (RepriseOS v0.5.3)
+      - name: RVX SDK (generated firmware bindings)
         uses: actions/checkout@v4
         with:
           repository: RepriseOS/repriseos
-          ref: v0.5.3
+          ref: 04434fc6cae3ed3a83b08ced0488639c419cc27e
           path: .sdk
           sparse-checkout: rvx-sdk
           persist-credentials: false
@@ -52,4 +52,4 @@ jobs:
           fi
           gh release create "$tag" build/night-light.rvx --target "$GITHUB_SHA" --latest \
             --title "Night Light $version" \
-            --notes "Night Light $version for RepriseOS v0.5.2 and newer (extension API $api). Copy night-light.rvx to /Reprise/Extensions/ on the iPod, reboot, and turn it on in Settings > Extensions."
+            --notes "Night Light $version for RepriseOS (extension API $api). Copy night-light.rvx to /Reprise/Extensions/ on the iPod, reboot, and turn it on in Settings > Extensions."

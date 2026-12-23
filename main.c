@@ -28,17 +28,17 @@ enum { MODE_OFF, MODE_ON, MODE_SCHEDULED };
 
 enum { REG_LEVEL = 0x28 };
 
-static const char *const mode_labels[] = {"Off", "On", "Scheduled"};
+static const rv_text_id mode_labels[] = {RV_TEXT(off), RV_TEXT(on), RV_TEXT(scheduled)};
 /* Index n > 0 is backlight level 6 - n. */
-static const char *const backlight_labels[] = {"Stock", "5", "4",
-                                               "3",     "2", "1"};
+static const rv_text_id backlight_labels[] = {RV_TEXT(stock), RV_TEXT(value_5), RV_TEXT(value_4),
+                                               RV_TEXT(value_3),     RV_TEXT(value_2), RV_TEXT(value_1)};
 /* Index n is n * 10 % gamma dimming. */
-static const char *const extra_labels[] = {"Off", "10%", "20%", "30%",
-                                           "40%", "50%", "60%", "70%"};
-static const char *const hour_labels[] = {
-    "00:00", "01:00", "02:00", "03:00", "04:00", "05:00", "06:00", "07:00",
-    "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00",
-    "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00",
+static const rv_text_id extra_labels[] = {RV_TEXT(off), RV_TEXT(value_10_percent), RV_TEXT(value_20_percent), RV_TEXT(value_30_percent),
+                                           RV_TEXT(value_40_percent), RV_TEXT(value_50_percent), RV_TEXT(value_60_percent), RV_TEXT(value_70_percent)};
+static const rv_text_id hour_labels[] = {
+    RV_TEXT(hour_00_00), RV_TEXT(hour_01_00), RV_TEXT(hour_02_00), RV_TEXT(hour_03_00), RV_TEXT(hour_04_00), RV_TEXT(hour_05_00), RV_TEXT(hour_06_00), RV_TEXT(hour_07_00),
+    RV_TEXT(hour_08_00), RV_TEXT(hour_09_00), RV_TEXT(hour_10_00), RV_TEXT(hour_11_00), RV_TEXT(hour_12_00), RV_TEXT(hour_13_00), RV_TEXT(hour_14_00), RV_TEXT(hour_15_00),
+    RV_TEXT(hour_16_00), RV_TEXT(hour_17_00), RV_TEXT(hour_18_00), RV_TEXT(hour_19_00), RV_TEXT(hour_20_00), RV_TEXT(hour_21_00), RV_TEXT(hour_22_00), RV_TEXT(hour_23_00),
 };
 
 static struct rv_timer *timer;
@@ -141,35 +141,35 @@ static const char *caption(const struct rv_context *ctx) {
     rv_format(caption_buffer, sizeof caption_buffer, "On, %s", what);
   else
     rv_format(caption_buffer, sizeof caption_buffer, "%s-%s, %s",
-              hour_labels[rv_setting_get_int(self, START)],
-              hour_labels[rv_setting_get_int(self, END)], what);
+              rv_text(self, hour_labels[rv_setting_get_int(self, START)]),
+              rv_text(self, hour_labels[rv_setting_get_int(self, END)]), what);
   return caption_buffer;
 }
 
 static const struct rv_setting settings[] = {
-    RV_SETTING_LABELLED(MODE, "Night Light", MODE_OFF, mode_labels),
-    RV_SETTING_CHOICE(BACKLIGHT, "Backlight", 3,
+    RV_SETTING_LABELLED(MODE, RV_TEXT(night_light), MODE_OFF, mode_labels),
+    RV_SETTING_CHOICE(BACKLIGHT, RV_TEXT(backlight), 3,
                       backlight_labels), /* level 3 */
-    RV_SETTING_CHOICE(EXTRA, "Extra Dimming", 0, extra_labels),
-    RV_SETTING_CHOICE(START, "From", 21, hour_labels),
-    RV_SETTING_CHOICE(END, "Until", 7, hour_labels),
+    RV_SETTING_CHOICE(EXTRA, RV_TEXT(extra_dimming), 0, extra_labels),
+    RV_SETTING_CHOICE(START, RV_TEXT(from), 21, hour_labels),
+    RV_SETTING_CHOICE(END, RV_TEXT(until), 7, hour_labels),
 };
 
 static const struct rv_row rows[] = {
-    RV_ROW_SETTING("Night Light", MODE),
-    RV_ROW_SETTING("Backlight", BACKLIGHT),
-    RV_ROW_SETTING("Extra Dimming", EXTRA),
-    RV_ROW_SETTING("From", START),
-    RV_ROW_SETTING("Until", END),
+    RV_ROW_SETTING(RV_TEXT(night_light), MODE),
+    RV_ROW_SETTING(RV_TEXT(backlight), BACKLIGHT),
+    RV_ROW_SETTING(RV_TEXT(extra_dimming), EXTRA),
+    RV_ROW_SETTING(RV_TEXT(from), START),
+    RV_ROW_SETTING(RV_TEXT(until), END),
 };
 
 static const struct rv_screen screens[] = {
-    RV_SCREEN_LIST("night-light", "Night Light", rows),
+    RV_SCREEN_LIST("night-light", RV_TEXT(night_light), rows),
 };
 
 static const struct rv_menu_entry entries[] = {
     RV_MENU_ENTRY(RV_MENU_SETTINGS, RV_SETTINGS_BRIGHTNESS,
-                  RV_ROW_PUSH("Night Light", "night-light"),
+                  RV_ROW_PUSH(RV_TEXT(night_light), "night-light"),
                   .pane = RV_PANE(.caption_text = caption,
                                   .bitmap = RV_BITMAP("settings-night-light"))),
 };
