@@ -45,7 +45,7 @@ anything does, and turning Night Light off writes Apple's level back.
 ```sh
 git clone --filter=blob:none --sparse https://github.com/RepriseOS/repriseos
 git -C repriseos sparse-checkout set rvx-sdk
-git -C repriseos checkout 04434fc6cae3ed3a83b08ced0488639c419cc27e
+git -C repriseos checkout 52ebc1c6ee92d486da581d764d6498ed0f57aa2d
 make SDK=$PWD/repriseos/rvx-sdk CROSS_COMPILE=arm-none-eabi-
 make check SDK=$PWD/repriseos/rvx-sdk
 ```
